@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026 Nissan Z Review — ZDrive</title>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --accent: #e8001d;
+      --gold: #c9a84c;
+      --bg: #0e0e0e;
+      --surface: #161616;
+      --card: #1c1c1c;
+      --border: rgba(255,255,255,0.07);
+      --text: #f2f2f2;
+      --muted: #777;
+      --sub: #aaa;
+    }
+
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); }
+
+    /* ---- TOP BAR ---- */
+    .topbar {
+      background: var(--accent);
+      display: flex; justify-content: center; align-items: center;
+      padding: 0.35rem 1rem;
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+    }
+
+    /* ---- NAV ---- */
+    nav {
+      position: sticky; top: 0; z-index: 200;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 2rem; height: 60px;
+    }
+    .nav-brand {
+      font-size: 1.5rem; font-weight: 900; letter-spacing: -0.5px;
+      color: white;
+    }
+    .nav-brand span { color: var(--accent); }
+    .nav-center { display: flex; gap: 0.2rem; }
+    .nav-center a {
+      padding: 0 1rem; height: 60px; line-height: 60px;
+      font-size: 0.78rem; letter-spacing: 1.2px; text-transform: uppercase;
+      color: var(--muted); text-decoration: none;
+      border-bottom: 2px solid transparent;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .nav-center a:hover, .nav-center a.active { color: white; border-color: var(--accent); }
+    .nav-right { display: flex; align-items: center; gap: 1rem; }
+    .nav-search { background: none; border: 1px solid var(--border); color: var(--muted); padding: 0.4rem 1rem; font-size: 0.8rem; outline: none; }
+    .nav-cta { background: var(--accent); color: white; border: none; padding: 0.55rem 1.2rem; font-size: 0.75rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; cursor: pointer; }
+
+    /* ---- HERO ---- */
+    .hero {
+      position: relative; min-height: 92vh;
+      display: flex; align-items: flex-end; overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background:
+        linear-gradient(to right, rgba(14,14,14,0.95) 35%, rgba(14,14,14,0.3) 70%, rgba(14,14,14,0.6) 100%),
+        url('https://images.unsplash.com/photo-1544636331-e26879cd4d9b?w=1800&q=80') center/cover no-repeat;
+    }
+    .hero-content {
+      position: relative; z-index: 1;
+      padding: 4rem 3rem 5rem; max-width: 720px;
+    }
+    .hero-eyebrow {
+      display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem;
+    }
+    .eyebrow-tag {
+      background: var(--accent); color: white;
+      font-size: 0.68rem; font-weight: 800; letter-spacing: 2px; text-transform: uppercase;
+      padding: 0.25rem 0.7rem;
+    }
+    .eyebrow-cat { font-size: 0.75rem; color: var(--muted); letter-spacing: 1px; text-transform: uppercase; }
+    .hero h1 {
+      font-size: clamp(2.8rem, 6vw, 5.5rem);
+      font-weight: 900; line-height: 1.0; letter-spacing: -2px;
+    }
+    .hero-deck {
+      font-size: 1.15rem; color: var(--sub);
+      margin: 1.2rem 0 2rem; max-width: 500px; line-height: 1.6;
+    }
+    .hero-meta { display: flex; align-items: center; gap: 2rem; flex-wrap: wrap; }
+    .hero-score {
+      display: flex; flex-direction: column; align-items: center;
+      background: rgba(232,0,29,0.12); border: 1px solid rgba(232,0,29,0.3);
+      padding: 0.8rem 1.2rem;
+    }
+    .score-num { font-size: 2rem; font-weight: 900; color: var(--accent); line-height: 1; }
+    .score-label { font-size: 0.65rem; letter-spacing: 1.5px; color: var(--muted); text-transform: uppercase; margin-top: 0.2rem; }
+    .hero-verdict { font-size: 0.85rem; color: var(--sub); max-width: 340px; font-style: italic; }
+    .hero-scroll {
+      position: absolute; bottom: 2rem; left: 50%;
+      transform: translateX(-50%);
+      color: var(--muted); font-size: 0.7rem; letter-spacing: 2px;
+      text-transform: uppercase; display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+    }
+    .scroll-line { width: 1px; height: 40px; background: linear-gradient(to bottom, var(--muted), transparent); }
+
+    /* ---- QUICK STATS BAR ---- */
+    .stats-bar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      display: flex; overflow-x: auto;
+    }
+    .stat-item {
+      flex: 1; min-width: 120px;
+      padding: 1.5rem 2rem; text-align: center;
+      border-right: 1px solid var(--border);
+    }
+    .stat-item:last-child { border-right: none; }
+    .stat-num { font-size: 1.8rem; font-weight: 900; color: var(--accent); line-height: 1; }
+    .stat-label { font-size: 0.68rem; color: var(--muted); text-transform: uppercase; letter-spacing: 1.5px; margin-top: 0.3rem; }
+
+    /* ---- MAIN LAYOUT ---- */
+    .main { max-width: 1340px; margin: 0 auto; padding: 3rem 2rem; display: grid; grid-template-columns: 1fr 340px; gap: 3rem; }
+
+    /* ---- ARTICLE ---- */
+    .article-header { margin-bottom: 2.5rem; }
+    .article-label { font-size: 0.7rem; color: var(--accent); letter-spacing: 3px; text-transform: uppercase; margin-bottom: 0.5rem; }
+    .article-title { font-size: 2.2rem; font-weight: 900; line-height: 1.1; letter-spacing: -0.5px; }
+    .article-sub { font-size: 1rem; color: var(--sub); margin-top: 0.8rem; }
+    .article-byline { display: flex; align-items: center; gap: 1rem; margin-top: 1.5rem; padding-top: 1.2rem; border-top: 1px solid var(--border); }
+    .byline-avatar { width: 38px; height: 38px; border-radius: 50%; background: var(--accent); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.9rem; }
+    .byline-text { font-size: 0.8rem; color: var(--muted); }
+    .byline-name { color: var(--text); font-weight: 600; }
+
+    .article-body { font-size: 1rem; line-height: 1.8; color: var(--sub); }
+    .article-body p { margin-bottom: 1.5rem; }
+    .article-body strong { color: var(--text); }
+    .article-body h3 { font-size: 1.2rem; font-weight: 800; color: var(--text); margin: 2.5rem 0 1rem; }
+
+    /* Pull quote */
+    .pullquote {
+      border-left: 4px solid var(--accent);
+      padding: 1.2rem 1.5rem; margin: 2rem 0;
+      background: var(--surface);
+    }
+    .pullquote p { font-size: 1.15rem; font-style: italic; color: var(--text); margin: 0; line-height: 1.5; }
+
+    /* Photo strip */
+    .photo-strip {
+      display: grid; grid-template-columns: 2fr 1fr 1fr;
+      gap: 0.5rem; margin: 2.5rem 0;
+    }
+    .photo-strip img { width: 100%; height: 200px; object-fit: cover; display: block; }
+    .photo-strip img:first-child { height: 100%; min-height: 200px; }
+
+    /* Trim cards inline */
+    .trim-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin: 2rem 0; }
+    .trim-mini {
+      background: var(--card); border: 1px solid var(--border);
+      padding: 1.2rem; transition: border-color 0.2s;
+    }
+    .trim-mini:hover { border-color: var(--accent); }
+    .trim-mini.star { border-color: rgba(232,0,29,0.4); }
+    .trim-mini h4 { font-size: 0.95rem; font-weight: 800; }
+    .trim-mini .price { font-size: 0.8rem; color: var(--muted); margin: 0.2rem 0 0.8rem; }
+    .trim-mini .hp { font-size: 1.4rem; font-weight: 900; color: var(--accent); }
+    .trim-mini .hp-label { font-size: 0.65rem; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
+    .trim-mini ul { list-style: none; margin-top: 0.8rem; }
+    .trim-mini li { font-size: 0.78rem; color: var(--muted); padding: 0.2rem 0; border-bottom: 1px solid var(--border); }
+    .trim-mini li:last-child { border: none; }
+    .best-badge { background: var(--accent); color: white; font-size: 0.6rem; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; padding: 0.15rem 0.5rem; margin-left: 0.5rem; }
+
+    /* Spec table */
+    .spec-table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; }
+    .spec-table tr { border-bottom: 1px solid var(--border); }
+    .spec-table td { padding: 0.8rem 1rem; font-size: 0.85rem; }
+    .spec-table td:first-child { color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; font-size: 0.75rem; width: 40%; }
+    .spec-table td:last-child { color: var(--text); font-weight: 600; }
+    .spec-table tr:last-child { border: none; }
+    .spec-table .highlight td:last-child { color: var(--accent); }
+
+    /* ---- SIDEBAR ---- */
+    .sidebar { position: sticky; top: 80px; height: fit-content; display: flex; flex-direction: column; gap: 1.5rem; }
+
+    .sidebar-card {
+      background: var(--surface); border: 1px solid var(--border);
+      padding: 1.5rem;
+    }
+    .sidebar-card h4 { font-size: 0.75rem; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-bottom: 1.2rem; border-bottom: 1px solid var(--border); padding-bottom: 0.8rem; }
+
+    .verdict-score { text-align: center; padding: 1rem 0; }
+    .v-num { font-size: 4rem; font-weight: 900; color: var(--accent); line-height: 1; }
+    .v-label { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 2px; }
+    .v-bars { margin-top: 1.5rem; display: flex; flex-direction: column; gap: 0.8rem; }
+    .v-bar-row { display: flex; flex-direction: column; gap: 0.3rem; }
+    .v-bar-label { display: flex; justify-content: space-between; font-size: 0.75rem; }
+    .v-bar-label span:first-child { color: var(--muted); }
+    .v-bar-label span:last-child { color: var(--text); font-weight: 700; }
+    .v-bar-track { height: 3px; background: var(--border); }
+    .v-bar-fill { height: 100%; background: var(--accent); }
+
+    .pros-cons { display: flex; flex-direction: column; gap: 0.6rem; }
+    .pro, .con { display: flex; gap: 0.6rem; font-size: 0.82rem; align-items: flex-start; }
+    .pro::before { content: '✓'; color: #22c55e; font-weight: 800; flex-shrink: 0; }
+    .con::before { content: '×'; color: var(--accent); font-weight: 800; flex-shrink: 0; }
+    .pro { color: var(--sub); }
+    .con { color: var(--sub); }
+
+    .price-card .msrp { font-size: 1.8rem; font-weight: 900; color: var(--text); line-height: 1; }
+    .price-card .msrp-label { font-size: 0.7rem; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 0.3rem; }
+    .price-card .range { font-size: 0.8rem; color: var(--muted); margin-top: 0.4rem; }
+    .cta-btn {
+      display: block; width: 100%; margin-top: 1rem;
+      background: var(--accent); color: white; text-align: center;
+      padding: 0.8rem; font-weight: 700; font-size: 0.8rem;
+      letter-spacing: 1px; text-transform: uppercase;
+      text-decoration: none; transition: background 0.2s;
+    }
+    .cta-btn:hover { background: #c0001a; }
+    .cta-btn.outline {
+      background: transparent; border: 1px solid var(--border);
+      color: var(--text); margin-top: 0.5rem;
+    }
+
+    /* ---- HERITAGE FULL BLEED ---- */
+    .heritage-spread {
+      background:
+        linear-gradient(to right, rgba(20,0,40,0.97) 40%, rgba(20,0,40,0.7) 100%),
+        url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=1800&q=80') center/cover no-repeat;
+      padding: 6rem 3rem; margin: 3rem 0;
+    }
+    .heritage-inner { max-width: 600px; }
+    .heritage-tag { font-size: 0.7rem; letter-spacing: 3px; text-transform: uppercase; color: #b48ae0; margin-bottom: 0.8rem; }
+    .heritage-title { font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 900; color: white; line-height: 1.05; }
+    .heritage-sub { font-size: 1rem; color: #bbb; margin-top: 1rem; line-height: 1.6; max-width: 480px; }
+    .heritage-pills { display: flex; gap: 0.7rem; flex-wrap: wrap; margin-top: 1.5rem; }
+    .pill { padding: 0.35rem 0.9rem; border: 1px solid rgba(180,138,224,0.4); color: #b48ae0; font-size: 0.75rem; font-weight: 600; letter-spacing: 1px; }
+
+    /* ---- FOOTER ---- */
+    footer {
+      background: #080808; border-top: 1px solid var(--border);
+      padding: 2rem 3rem;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 1rem;
+    }
+    .footer-brand { font-size: 1.2rem; font-weight: 900; }
+    .footer-brand span { color: var(--accent); }
+    footer p { font-size: 0.78rem; color: var(--muted); }
+
+    @media (max-width: 900px) {
+      .main { grid-template-columns: 1fr; }
+      .sidebar { position: static; }
+      .trim-grid { grid-template-columns: 1fr; }
+      .photo-strip { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 600px) {
+      nav { padding: 0 1rem; }
+      .nav-center { display: none; }
+      .hero-content { padding: 2rem 1.5rem 4rem; }
+      .heritage-spread { padding: 3rem 1.5rem; }
+      .photo-strip { grid-template-columns: 1fr; }
+      footer { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="topbar">⚡ 2026 Nissan Z Heritage Edition — Now Available at Dealers &nbsp;·&nbsp; VR30 Twin-Turbo · 400 HP · 6-Speed Manual</div>
+
+  <nav>
+    <div class="nav-brand">Z<span>DRIVE</span></div>
+    <div class="nav-center">
+      <a href="#" class="active">Reviews</a>
+      <a href="#">News</a>
+      <a href="#">Comparisons</a>
+      <a href="#">Buying Guide</a>
+      <a href="#">Videos</a>
+    </div>
+    <div class="nav-right">
+      <input class="nav-search" type="text" placeholder="Search cars..." />
+      <button class="nav-cta">Subscribe</button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <div class="hero-eyebrow">
+        <span class="eyebrow-tag">Review</span>
+        <span class="eyebrow-cat">Sports Cars · 2026</span>
+      </div>
+      <h1>2026 Nissan Z</h1>
+      <p class="hero-deck">400 twin-turbo horsepower, a six-speed stick, and a Heritage Edition that would make the Z32 proud. The Z is back, and it means it this time.</p>
+      <div class="hero-meta">
+        <div class="hero-score">
+          <div class="score-num">8.4</div>
+          <div class="score-label">ZDrive Score</div>
+        </div>
+        <p class="hero-verdict">"The best all-around Z since the heyday of the 300ZX. Just don't overthink it — drive it."</p>
+      </div>
+    </div>
+    <div class="hero-scroll">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- STATS BAR -->
+  <div class="stats-bar">
+    <div class="stat-item"><div class="stat-num">400</div><div class="stat-label">Horsepower</div></div>
+    <div class="stat-item"><div class="stat-num">350</div><div class="stat-label">lb-ft Torque</div></div>
+    <div class="stat-item"><div class="stat-num">3.0L</div><div class="stat-label">Twin-Turbo V6</div></div>
+    <div class="stat-item"><div class="stat-num">6-spd</div><div class="stat-label">Manual Available</div></div>
+    <div class="stat-item"><div class="stat-num">RWD</div><div class="stat-label">Drivetrain</div></div>
+    <div class="stat-item"><div class="stat-num">$42K</div><div class="stat-label">Starting MSRP</div></div>
+  </div>
+
+  <!-- MAIN -->
+  <div class="main">
+    <article>
+      <div class="article-header">
+        <div class="article-label">2026 Road Test</div>
+        <h2 class="article-title">The 2026 Nissan Z Is the Sports Car the World Needed</h2>
+        <p class="article-sub">With a new Heritage Edition paying tribute to the legendary Z32, and a NISMO pushing 420 hp, there's never been a better time to be a Z buyer.</p>
+        <div class="article-byline">
+          <div class="byline-avatar">R</div>
+          <div class="byline-text">
+            <div class="byline-name">Rue · ZDrive Editorial</div>
+            <div>March 2026 · 6 min read</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PHOTO STRIP -->
+      <div class="photo-strip">
+        <img src="https://images.unsplash.com/photo-1544636331-e26879cd4d9b?w=800&q=80" alt="Nissan Z side profile" />
+        <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=400&q=80" alt="Sports car rear" />
+        <img src="https://images.unsplash.com/photo-1494976388531-d1058494cdd8?w=400&q=80" alt="Interior dash" />
+      </div>
+
+      <div class="article-body">
+        <p>There's a version of the 2026 Nissan Z story where we focus on the caveats — the nine-speed automatic gearbox that doesn't quite match the engine's character, the interior that feels a generation behind European rivals, the ride quality that prefers smooth tarmac. That story exists. But it misses the point entirely.</p>
+
+        <p>The point is this: <strong>400 twin-turbo horsepower, rear-wheel drive, and an available six-speed manual transmission at $42,000.</strong> In a world where sports cars either cost a fortune or sacrifice something fundamental, the Z keeps both hands on the steering wheel and refuses to apologize.</p>
+
+        <div class="pullquote">
+          <p>"The VR30 V6 doesn't just make power — it makes the right kind of noise at the right moments. It's one of the best sounds in this price range, full stop."</p>
+        </div>
+
+        <h3>The Engine: VR30 Twin-Turbo V6</h3>
+        <p>Every 2026 Z runs the same <strong>VR30 3.0-liter twin-turbocharged V6</strong>, making 400 hp and 350 lb-ft in standard trim. The NISMO extracts 420 hp and 384 lb-ft from the same block. Both sound extraordinary — the turbos spool with authority and the exhaust note has a character that's genuinely hard to find under $100K. Step on it hard through second gear and you'll understand why people waited this long for the Z to come back.</p>
+
+        <h3>Four Trims, One Mission</h3>
+        <p>Nissan offers the Z in four configurations, each with a distinct personality:</p>
+
+        <div class="trim-grid">
+          <div class="trim-mini">
+            <h4>Sport</h4>
+            <div class="price">~$42,000</div>
+            <div class="hp">400</div>
+            <div class="hp-label">HP</div>
+            <ul>
+              <li>8" NissanConnect screen</li>
+              <li>Digital gauge cluster</li>
+              <li>Push-button start</li>
+              <li>6-spd manual or 9-spd auto</li>
+              <li>New: Boulder Gray / Black roof</li>
+            </ul>
+          </div>
+          <div class="trim-mini">
+            <h4>Performance</h4>
+            <div class="price">~$51,000</div>
+            <div class="hp">400</div>
+            <div class="hp-label">HP</div>
+            <ul>
+              <li>Mechanical LSD</li>
+              <li>Larger brakes</li>
+              <li>Bose 8-speaker audio</li>
+              <li>9" navigation touchscreen</li>
+              <li>Wireless CarPlay/Android Auto</li>
+            </ul>
+          </div>
+          <div class="trim-mini star">
+            <h4>Heritage Edition <span class="best-badge">New</span></h4>
+            <div class="price">Limited Availability</div>
+            <div class="hp">400</div>
+            <div class="hp-label">HP</div>
+            <ul>
+              <li>Midnight Purple exclusive paint</li>
+              <li>Bronze-alloy wheels</li>
+              <li>Carbon-fiber ducktail spoiler</li>
+              <li>Retro "Twin Turbo" graphics</li>
+              <li>Z32 tribute badging</li>
+            </ul>
+          </div>
+          <div class="trim-mini">
+            <h4>NISMO <span class="best-badge">420HP</span></h4>
+            <div class="price">~$62,000</div>
+            <div class="hp">420</div>
+            <div class="hp-label">HP</div>
+            <ul>
+              <li>High-perf oil cooler</li>
+              <li>NISMO-tuned suspension</li>
+              <li>Recaro bucket seats</li>
+              <li>384 lb-ft torque</li>
+              <li>Auto-only (9-speed)</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3>Full Specifications</h3>
+        <table class="spec-table">
+          <tr class="highlight"><td>Engine</td><td>VR30 3.0L Twin-Turbo V6</td></tr>
+          <tr class="highlight"><td>Power</td><td>400 hp (420 hp NISMO)</td></tr>
+          <tr class="highlight"><td>Torque</td><td>350 lb-ft (384 lb-ft NISMO)</td></tr>
+          <tr><td>Transmission</td><td>6-spd manual / 9-spd automatic</td></tr>
+          <tr><td>Drivetrain</td><td>Rear-wheel drive</td></tr>
+          <tr><td>Differential</td><td>Mechanical LSD (Performance trim+)</td></tr>
+          <tr><td>Brakes</td><td>Upgraded rotors (Performance trim+)</td></tr>
+          <tr><td>Seating</td><td>2 passengers</td></tr>
+          <tr><td>FCW</td><td>Intelligent Forward Collision Warning</td></tr>
+          <tr><td>Driver Aids</td><td>BSM, Intelligent Cruise Control, LDW</td></tr>
+          <tr><td>Connectivity</td><td>Wireless CarPlay/Android Auto (Perf+)</td></tr>
+          <tr><td>Audio</td><td>Bose 8-speaker (Performance trim+)</td></tr>
+        </table>
+      </div>
+    </article>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+      <div class="sidebar-card">
+        <h4>ZDrive Verdict</h4>
+        <div class="verdict-score">
+          <div class="v-num">8.4</div>
+          <div class="v-label">Overall Score</div>
+        </div>
+        <div class="v-bars">
+          <div class="v-bar-row">
+            <div class="v-bar-label"><span>Performance</span><span>9.2</span></div>
+            <div class="v-bar-track"><div class="v-bar-fill" style="width:92%"></div></div>
+          </div>
+          <div class="v-bar-row">
+            <div class="v-bar-label"><span>Value</span><span>9.0</span></div>
+            <div class="v-bar-track"><div class="v-bar-fill" style="width:90%"></div></div>
+          </div>
+          <div class="v-bar-row">
+            <div class="v-bar-label"><span>Driving Fun</span><span>9.1</span></div>
+            <div class="v-bar-track"><div class="v-bar-fill" style="width:91%"></div></div>
+          </div>
+          <div class="v-bar-row">
+            <div class="v-bar-label"><span>Interior</span><span>7.0</span></div>
+            <div class="v-bar-track"><div class="v-bar-fill" style="width:70%"></div></div>
+          </div>
+          <div class="v-bar-row">
+            <div class="v-bar-label"><span>Practicality</span><span>6.5</span></div>
+            <div class="v-bar-track"><div class="v-bar-fill" style="width:65%"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sidebar-card">
+        <h4>Pros & Cons</h4>
+        <div class="pros-cons">
+          <div class="pro">400 hp twin-turbo V6 sounds incredible</div>
+          <div class="pro">Six-speed manual still available</div>
+          <div class="pro">Heritage Edition is genuinely special</div>
+          <div class="pro">Best value performance car at this price</div>
+          <div class="con">Interior lags behind European rivals</div>
+          <div class="con">NISMO is auto-only</div>
+          <div class="con">Heritage Edition supply is limited</div>
+        </div>
+      </div>
+
+      <div class="sidebar-card price-card">
+        <h4>Pricing</h4>
+        <div class="msrp-label">Starting MSRP</div>
+        <div class="msrp">$42,000</div>
+        <div class="range">Sport / Performance / Heritage / NISMO<br>Up to ~$62,000 (NISMO)</div>
+        <a href="#" class="cta-btn">Get a Quote →</a>
+        <a href="#" class="cta-btn outline">Compare Rivals</a>
+      </div>
+
+    </aside>
+  </div>
+
+  <!-- HERITAGE SPREAD -->
+  <div class="heritage-spread">
+    <div class="heritage-inner">
+      <div class="heritage-tag">2026 Exclusive · Limited Production</div>
+      <h2 class="heritage-title">Heritage Edition.<br>The Z32 Lives Again.</h2>
+      <p class="heritage-sub">Midnight Purple paint. Bronze wheels. A carbon-fiber ducktail and retro "Twin Turbo" graphics that pay direct tribute to the fourth-generation 300ZX. This is the collector Z of a generation.</p>
+      <div class="heritage-pills">
+        <span class="pill">Midnight Purple</span>
+        <span class="pill">Bronze Alloys</span>
+        <span class="pill">Carbon Ducktail</span>
+        <span class="pill">Z32 Tribute</span>
+        <span class="pill">Limited Stock</span>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-brand">Z<span>DRIVE</span></div>
+    <p>© 2026 ZDrive Media · Built by AI in under 3 minutes. 🌿</p>
+    <p>2026 Nissan Z · VR30 Twin-Turbo · 400 HP · RWD</p>
+  </footer>
+
+</body>
+</html>
